@@ -1,5 +1,4 @@
 ﻿using Game.Interactables.Button;
-using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit.Interactors;
@@ -27,30 +26,27 @@ namespace Game.Visual.Button
         {
             _label = GetComponent<TextMeshProUGUI>();
         }
-
         private void Start()
         {
-            ShowReleased();
+            IndicateReleased();
         }
 
         private void OnEnable()
         {
-            _button.OnPressEnter += ShowInteractor;
-            _button.OnPressExit += ShowReleased;
+            _button.OnPressEnter += Indicate;
+            _button.OnPressExit += IndicateReleased;
         }
-
         private void OnDisable()
         {
-            _button.OnPressEnter -= ShowInteractor;
-            _button.OnPressExit -= ShowReleased;
+            _button.OnPressEnter -= Indicate;
+            _button.OnPressExit -= IndicateReleased;
         }
 
-        private void ShowReleased()
+        private void IndicateReleased()
         {
             _label.SetText(RELEASED_MESSAGE);
         }
-
-        private void ShowInteractor(IXRSelectInteractor interactor)
+        private void Indicate(IXRSelectInteractor interactor)
         {
             if (interactor is XRRayInteractor)
             {

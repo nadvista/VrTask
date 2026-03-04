@@ -40,7 +40,7 @@ namespace Game.Interactables.Button
         private Vector3 _attachOffset;
 
         private Tween _returnTween;
-        private IXRSelectInteractor? _pressingInteractor;
+        private IXRSelectInteractor _pressingInteractor;
 
         private void Awake()
         {
@@ -56,7 +56,6 @@ namespace Game.Interactables.Button
 
             StopTracking();
         }
-
         private void OnDisable()
         {
             interactable.selectEntered.RemoveListener(OnSelectEnter);
@@ -83,7 +82,6 @@ namespace Game.Interactables.Button
         {
             StopTracking();
         }
-
         private void OnSelectEnter(SelectEnterEventArgs arg0)
         {
             StartTracking(arg0.interactorObject);
@@ -99,13 +97,13 @@ namespace Game.Interactables.Button
 
             _isTracking = true;
         }
-
         private void StopTracking()
         {
             StartReturning();
 
             _isTracking = false;
             _attachTransform = null;
+            _pressingInteractor = null;
         }
 
         private void StartReturning()
@@ -120,7 +118,6 @@ namespace Game.Interactables.Button
 
             OnPressExit?.Invoke();
         }
-
         private void StopReturning()
         {
             _returnTween?.Kill();

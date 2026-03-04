@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using UnityEngine.XR.Interaction.Toolkit;
 using UnityEngine.XR.Interaction.Toolkit.Interactables;
@@ -30,7 +29,6 @@ namespace Game.Visual.Button
 
             Refresh();
         }
-
         private void OnDisable()
         {
             interactable.hoverEntered.RemoveListener(OnHoverEnter);
@@ -41,7 +39,6 @@ namespace Game.Visual.Button
         {
             SetHovered();
         }
-
         private void OnHoverExit(HoverExitEventArgs arg0)
         {
             UnsetHovered();
@@ -60,7 +57,6 @@ namespace Game.Visual.Button
         {
             targetRenderer.material = hoverMaterial;
         }
-
         private void UnsetHovered()
         {
             targetRenderer.material = _baseMaterial;
